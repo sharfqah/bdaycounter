@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>My Birthday Countdown Checker</title>
+
+
+  <style>
+   body {
+  font-family: 'Georgia', serif;
+  background: #fdf6f8;
+  color: #5c3347;
+  text-align: center;
+}
+
+.birthday-card {
+  width: 520px;
+  background-color: #ffffff;
+  border: 1px solid #f2c4d0;
+  border-radius: 16px;
+  margin: 40px auto;
+  padding: 32px;
+}
+
+h1 {
+  color: #c2607a;
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.emoji {
+  font-size: 48px;
+}
+
+.info-box {
+  background-color: #fdf0f4;
+  border: 1px dashed #f2c4d0;
+  border-radius: 10px;
+  padding: 16px;
+  margin-top: 16px;
+  text-align: left;
+}
+
+button {
+  background-color: transparent;
+  color: #c2607a;
+  border: 1px solid #f2c4d0;
+  border-radius: 20px;
+  padding: 10px 24px;
+  font-size: 15px;
+  cursor: pointer;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  transition: all 0.2s ease;
+}
+
+button:hover {
+  background-color: #fdf0f4;
+  border-color: #c2607a;
+}
+
+#daysBox {
+  font-size: 38px;
+  font-weight: 400;
+  color: #a0475e;
+}
+
+#result {
+  font-size: 16px;
+  line-height: 1.7;
+  color: #7a3050;
+}
+
+#countdown {
+  color: #c2607a;
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: 0.01em;
+}
+  </style>
+</head>
+
+
+<body>
+
+
+  <div class="birthday-card">
+
+
+    <div class="emoji">Birthday Time</div>
+
+
+    <h1>My birthday countdown checker</h1>
+
+
+    <p>
+      Click the button to check how many days are left for the birthday celebration.
+    </p>
+
+
+    <button onclick="checkBirthday()">Check Birthday Countdown</button>
+
+
+    <h2>Days Left</h2>
+    <div id="daysBox">?</div>
+
+
+    <div class="info-box">
+      <h2>Birthday Result</h2>
+      <p id="result"></p>
+    </div>
+
+
+    <div class="info-box">
+      <h2>Countdown Review</h2>
+      <p id="countdown"></p>
+    </div>
+
+
+  </div>
+
+
+  <script>
+    function checkBirthday() {
+
+
+      // Null and Undefined
+      let birthdayGift = null;
+      let birthdayPlan;
+
+
+      // Block Scope using let and const
+      const studentName = "Sharifah";
+      const birthdayMonth = 4;
+      const birthdayDate = 26;
+
+
+      let message = "";
+      let countdownText = "";
+
+
+      // The Date Object
+      let today = new Date();
+      let currentYear = today.getFullYear();
+
+
+      let birthday = new Date(currentYear, birthdayMonth - 1, birthdayDate);
+
+
+      // Comparison Operator with if statement
+      if (birthday < today) {
+        birthday = new Date(currentYear + 1, birthdayMonth - 1, birthdayDate);
+      }
+
+
+      let timeDifference = birthday - today;
+      let daysLeft = Math.ceil(timeDifference / (1000 * 60 * 60 * 24));
+
+
+      // Comparison Operators and if/else Conditional Statements
+      if (daysLeft === 0) {
+        message = "Happy Birthday, " + studentName + "! Today is your special day!";
+      } else if (daysLeft <= 7) {
+        message = "Your birthday is almost here, " + studentName + "!";
+      } else {
+        message = "Keep counting, " + studentName + "! Your birthday is coming soon.";
+      }
+
+
+      // String Concatenation
+      let finalMessage = "Student Name: " + studentName + "<br>";
+      finalMessage = finalMessage + "Today's Date: " + today.toDateString() + "<br>";
+      finalMessage = finalMessage + "Birthday Date: " + birthday.toDateString() + "<br>";
+      finalMessage = finalMessage + "Message: " + message + "<br><br>";
+
+
+      finalMessage = finalMessage + "Birthday Gift: " + birthdayGift + "<br>";
+      finalMessage = finalMessage + "Birthday Plan: " + birthdayPlan;
+
+
+      document.getElementById("daysBox").innerHTML = daysLeft;
+      document.getElementById("result").innerHTML = finalMessage;
+
+
+      // While Loop
+      let day = 1;
+
+
+      while (day <= 5) {
+        countdownText = countdownText + "Countdown check " + day;
+        countdownText = countdownText + ": Birthday excitement loading...<br>";
+        day++;
+      }
+
+
+      document.getElementById("countdown").innerHTML = countdownText;
+    }
+  </script>
+
+
+</body>
+</html>
